@@ -485,6 +485,7 @@
     if(box&&box.textContent!==msg)box.textContent=msg;
     var lock=!!msg&&i!==total-1;
     next.disabled=lock;
+    var why=$('why');why.hidden=!lock;if(lock&&why.textContent!==msg)why.textContent=msg;why.onclick=function(){if(box)box.scrollIntoView({block:'center'})};
     pos.textContent=(i+1)+' / '+total+(lock?' · Finish the task to continue':'');
     /* step tracker: a step shows done only once you have moved past it */
     ['plan','mask','inspect','submit','disclose'].forEach(function(name,k){
