@@ -7,180 +7,204 @@
 <meta name="description" content="Take a made-up document with personal data. Mask it, check the exported file, submit it through the approved route, and write the disclosure your setting asks for.">
 <meta name="schema-code" content="AAI-E-MC3-S03-LAB01">
 <meta name="mapped-performance-criteria" content="PC 5.1 to 5.5">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Source+Code+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#080D24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="top"><span class="brand">SWIFT AI ACADEMY</span><span>Lab task</span></header>
+<body class="intro">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13l-2 8 5-3 5 3-2-8"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 10h10M7 14h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 10h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 13l3 3 5-5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
+</svg>
+
+<header class="top">
+  <span class="brand"><img src="data:image/png;base64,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" alt="" width="30"><span><b>Swift AI</b><small>Academy</small></span></span>
+  <span class="htitle">Lab task</span>
+  <ol class="track" id="track" aria-label="Lab steps">
+    <li><svg class="ic"><use href="#i-plan"/></svg><span>Plan</span></li>
+    <li><svg class="ic"><use href="#i-mask"/></svg><span>Mask</span></li>
+    <li><svg class="ic"><use href="#i-search"/></svg><span>Inspect</span></li>
+    <li><svg class="ic"><use href="#i-send"/></svg><span>Submit</span></li>
+    <li><svg class="ic"><use href="#i-speak"/></svg><span>Disclose</span></li>
+  </ol>
+  <button type="button" class="iconbtn" id="soundBtn" aria-pressed="true" aria-label="Sound effects on. Tap to mute"><svg class="ic"><use href="#i-sound"/></svg></button>
+</header>
 <div class="bar" aria-hidden="true"><i id="fill"></i></div>
 <main id="deck">
 
-<section class="slide" id="s1">
+<section class="slide cover" id="s1">
+  <div class="logo"><img src="data:image/png;base64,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" alt="" width="46"><span>SWIFT AI ACADEMY</span></div>
+  <svg class="hero" viewBox="0 0 560 230" role="img" aria-labelledby="ht hd">
+    <title id="ht">Five steps of the lab</title>
+    <desc id="hd">Plan, make the safe copy, export and inspect, submit, disclose.</desc>
+    <rect x="1" y="1" width="558" height="228" rx="20" fill="#111B52" stroke="#33408C"/>
+    <path id="belt" d="M60 70H170L230 130H330L390 70H500" fill="none" stroke="#5B76FF" stroke-width="3" stroke-dasharray="8 7"/>
+    <g stroke-width="2.5" fill="#0C1440">
+      <circle cx="60" cy="70" r="24" stroke="#8FA0FF"/><circle cx="170" cy="70" r="24" stroke="#8FA0FF"/><circle cx="280" cy="130" r="24" stroke="#FFC168"/><circle cx="390" cy="70" r="24" stroke="#8FA0FF"/><circle cx="500" cy="70" r="24" stroke="#4FE0A8"/>
+    </g>
+    <g fill="#F6F4EF" font-size="17" font-weight="700" text-anchor="middle">
+      <text x="60" y="76">1</text><text x="170" y="76">2</text><text x="280" y="136">3</text><text x="390" y="76">4</text><text x="500" y="76">5</text>
+    </g>
+    <g fill="#DCE1F2" font-size="14" font-weight="600" text-anchor="middle">
+      <text x="60" y="34">Plan</text><text x="170" y="34">Mask</text><text x="280" y="96">Inspect</text><text x="390" y="34">Submit</text><text x="500" y="34">Disclose</text>
+    </g>
+    <circle r="7" fill="#FFC168"><animateMotion dur="5s" repeatCount="indefinite" path="M60 70H170L230 130H330L390 70H500"/></circle>
+    <rect x="30" y="178" width="500" height="32" rx="16" fill="#2A2547" stroke="#F3AB31"/>
+    <text x="280" y="199" text-anchor="middle" fill="#FFC168" font-size="13" font-weight="700">Only the safe copy goes to the tool. The host rule comes first.</text>
+  </svg>
   <p class="kicker">Practical Lab Task · 1.5 hrs · Practical</p>
   <h1>Mask, Submit, Disclose</h1>
   <p class="sub">Take a made-up document that has personal data. Mask it properly. Check the exported file. Submit it the approved way. Then write the disclosure that your setting asks for.</p>
+  <button type="button" class="btn primary big" id="startBtn">Start &rarr;</button>
+  <p class="draftline">Draft for review. English only so far. All data is made up. This lab gates the unit.</p>
   <p class="meta">AAI-E-MC3-S03-LAB01 · PC 5.1 to 5.5</p>
-  <div class="draft"><p><strong>Draft for review.</strong> This page is in English only. The brief asks for English and Gujarati. Every record, name and number in this lab is made-up test data. This lab gates the unit.</p></div>
-  <svg class="hero" viewBox="0 0 720 220" role="img" aria-labelledby="ht hd">
-    <title id="ht">Five steps of the lab</title>
-    <desc id="hd">Plan, make the safe copy, export and inspect, submit, disclose.</desc>
-    <rect x="0.5" y="0.5" width="719" height="219" rx="16" fill="#FFFFFF" stroke="#E2E6F2"/>
-    <g font-family="Rubik, Arial, sans-serif" font-size="13" fill="#0E1B5C">
-      <rect x="20" y="40" width="120" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="80" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">1. Plan</text><text x="80" y="96" text-anchor="middle">Classify</text><text x="80" y="114" text-anchor="middle">each item</text>
-      <rect x="156" y="40" width="120" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="216" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">2. Mask</text><text x="216" y="96" text-anchor="middle">Make the</text><text x="216" y="114" text-anchor="middle">safe copy</text>
-      <rect x="292" y="40" width="120" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="352" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">3. Inspect</text><text x="352" y="96" text-anchor="middle">Export and</text><text x="352" y="114" text-anchor="middle">search it</text>
-      <rect x="428" y="40" width="120" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="488" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">4. Submit</text><text x="488" y="96" text-anchor="middle">Approved</text><text x="488" y="114" text-anchor="middle">route only</text>
-      <rect x="564" y="40" width="136" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="632" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">5. Disclose</text><text x="632" y="96" text-anchor="middle">Say how AI</text><text x="632" y="114" text-anchor="middle">helped</text>
-      <rect x="20" y="158" width="680" height="38" rx="19" fill="#FFFFFF" stroke="#FBB034" stroke-width="2"/>
-      <text x="360" y="182" text-anchor="middle" font-weight="700">Only the safe copy goes to the tool. The host rule comes first.</text>
-    </g>
-  </svg>
 </section>
 
 <section class="slide" id="s2">
-  <h2>What you will do</h2>
-  <p class="sub">You get a made-up document with test names and numbers. Some are easy to see. Some are hidden inside the file. Make it safe, then use it the right way.</p>
-  <ol class="steps4">
-    <li><b>Plan</b><span>Say what kind of data each item is. Decide to keep it, replace it or remove it.</span></li>
-    <li><b>Mask</b><span>Write a label for each replaced item. See your safe copy.</span></li>
-    <li><b>Inspect</b><span>Export the safe copy. Search it for real details. Write your inspection record.</span></li>
-    <li><b>Submit</b><span>Choose the approved route. Write a prompt that uses only the safe copy.</span></li>
-    <li><b>Disclose</b><span>Write the disclosure that your setting asks for.</span></li>
-  </ol>
-  <h3>What you hand in</h3>
-  <div class="card">
-    <dl class="rows">
-      <dt>Original test copy</dt><dd>The made-up document, as given to you.</dd>
-      <dt>Masking plan</dt><dd>Complete when every item has a kind and an action.</dd>
-      <dt>Safe output</dt><dd>Complete when the exported copy has no test detail left.</dd>
-      <dt>Inspection record</dt><dd>Complete when you list what you searched for and the result matches the file.</dd>
-      <dt>Submission and disclosure</dt><dd>Complete when you used the approved route and wrote all four parts of the disclosure.</dd>
-    </dl>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-flag"/></svg></span><h2>What you will do</h2></div>
+  <p class="sub">Make a made-up document safe. Some details are hidden inside the file.</p>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> flip all five step cards. You are given the step name.</p></div>
+  <div class="flips">
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-plan"/></svg><b>1. Plan</b><small>Tap to flip</small></span><span class="face backf">Name the kind of each item. Keep, replace or remove it.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-mask"/></svg><b>2. Mask</b><small>Tap to flip</small></span><span class="face backf">Label each replaced item. See your safe copy.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-search"/></svg><b>3. Inspect</b><small>Tap to flip</small></span><span class="face backf">Export. Search for real details. Record it.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-send"/></svg><b>4. Submit</b><small>Tap to flip</small></span><span class="face backf">Approved route. Prompt uses only the safe copy.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-speak"/></svg><b>5. Disclose</b><small>Tap to flip</small></span><span class="face backf">Write what your setting asks for.</span></button>
   </div>
-  <p class="muted">Your assessor can read this evidence later. It does not depend on anyone's memory. Your facilitator will not show you the answers.</p>
+  <p class="gatemsg" id="lk-s2" role="status"></p>
+  <h3>What you hand in</h3>
+  <dl class="hand">
+    <div><dt>Original test copy</dt><dd>As given to you.</dd></div>
+    <div><dt>Masking plan</dt><dd>Every item has a kind and an action.</dd></div>
+    <div><dt>Safe output</dt><dd>No test detail left.</dd></div>
+    <div><dt>Inspection record</dt><dd>Your searches, matching the file.</dd></div>
+    <div><dt>Submission and disclosure</dt><dd>Approved route. All four parts.</dd></div>
+  </dl>
+  <div class="callout tip"><svg class="ic"><use href="#i-bulb"/></svg><p>Your assessor reads this evidence later. Your facilitator will not show you the answers.</p></div>
 </section>
 
 <section class="slide" id="s3">
-  <h2>Your 90 minutes</h2>
-  <p class="sub">The lab has five parts. The timers in this page are optional.</p>
-  <div class="bar5" aria-hidden="true">
-    <span class="b1" style="flex:10">10</span><span class="b2" style="flex:30">30</span><span class="b3" style="flex:20">20</span><span class="b4" style="flex:20">20</span><span class="b5" style="flex:10">10</span>
-  </div>
-  <div class="parts">
-    <div class="card"><span class="label">Set up · 10 minutes · pages 2 to 6</span><p style="margin:0">Read the rules. Choose your lane. Read the host rule. Check your device.</p></div>
-    <div class="card"><span class="label">Individual attempt · 30 minutes · pages 7 and 8</span><p style="margin:0">Plan each item. Make the safe copy. Work alone.</p></div>
-    <div class="card"><span class="label">Checking · 20 minutes · page 9</span><p style="margin:0">Export and inspect the safe copy. Write your inspection record.</p></div>
-    <div class="card"><span class="label">Evidence capture · 20 minutes · pages 10 to 13</span><p style="margin:0">Submit the approved way. Write your disclosure. Print or copy your evidence.</p></div>
-    <div class="card"><span class="label">Reflection · 10 minutes · page 15</span><p style="margin:0">Answer three short questions.</p></div>
-    <p class="sumline">Total: 90 minutes (1 hour 30 minutes). The bar above shows the minutes for each part, in the same order.</p>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-clock"/></svg></span><h2>Your 90 minutes</h2></div>
+  <p class="sub">Five parts. The timers are optional.</p>
+  <div class="dialrow">
+    <div class="dial" aria-hidden="true"><span><b>90</b>min</span></div>
+    <ul class="parts">
+      <li class="p1"><b>10 min · Set up</b><span>Pages 2 to 6. Rules, lane, host rule, device.</span></li>
+      <li class="p2"><b>30 min · Individual attempt</b><span>Pages 7 and 8. Plan and mask, alone.</span></li>
+      <li class="p3"><b>20 min · Checking</b><span>Page 9. Export, inspect, record.</span></li>
+      <li class="p4"><b>20 min · Evidence capture</b><span>Pages 10 to 13. Submit, disclose, print or copy.</span></li>
+      <li class="p5"><b>10 min · Reflection</b><span>Page 15. Three short questions.</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="slide" id="s4">
-  <h2>Rules for help</h2>
-  <p class="sub">Know what help is allowed before you start.</p>
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-rules"/></svg></span><h2>Rules for help</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> open all three tabs before you start.</p></div>
   <div class="tabs" role="tablist" aria-label="Rules for help" data-tabs="rules">
-    <button class="tab" role="tab" aria-selected="true">You may</button>
-    <button class="tab" role="tab" aria-selected="false">You may not</button>
-    <button class="tab" role="tab" aria-selected="false">Do it alone</button>
+    <button type="button" class="tab t-green" role="tab" aria-selected="true">You may</button>
+    <button type="button" class="tab t-red" role="tab" aria-selected="false">You may not</button>
+    <button type="button" class="tab t-blue" role="tab" aria-selected="false">Do it alone</button>
   </div>
-  <div class="card panel on" data-group="rules"><h3>You may</h3><ul>
-    <li>Read the host rule card and ask your facilitator what a word means.</li>
-    <li>Use only your institute's approved AI tool, and only with your safe copy.</li>
-    <li>Ask the tool short questions that use field names only, such as "Which fields does a pickup message need?"</li>
+  <div class="panel on" data-group="rules"><ul class="rows yes">
+    <li>Read the rule card. Ask what a word means.</li>
+    <li>Use only the approved tool, with your safe copy.</li>
+    <li>Ask the tool short questions with field names only.</li>
     <li>Ask your facilitator how this page works.</li></ul></div>
-  <div class="card panel" data-group="rules"><h3>You may not</h3><ul>
-    <li>Type any detail from the original test copy into an AI tool. Practise the habit with made-up data.</li>
-    <li>Use a free app or another person's account for this task.</li>
-    <li>Ask the AI tool to classify the items or to check your file for you.</li>
-    <li>Ask your facilitator or a classmate for the answers. Your facilitator will not show them.</li></ul></div>
-  <div class="card panel" data-group="rules"><h3>Do it alone</h3><ul>
-    <li>Classifying each item and choosing the action.</li>
-    <li>Writing the labels.</li>
-    <li>Searching the exported file and writing the inspection record.</li>
-    <li>Writing the disclosure.</li></ul></div>
-  <div class="warn"><p><strong>If you are not sure about a detail, treat it as sensitive and ask your facilitator.</strong> This lab does not give legal, money or health advice. For those matters, ask a qualified or authorised person.</p></div>
+  <div class="panel" data-group="rules"><ul class="rows no">
+    <li>Type any original detail into an AI tool.</li>
+    <li>Use a free app or another person's account.</li>
+    <li>Ask the tool to classify items or check your file.</li>
+    <li>Ask anyone for the answers.</li></ul></div>
+  <div class="panel" data-group="rules"><ul class="rows own">
+    <li>Classify each item and choose the action.</li>
+    <li>Write the labels.</li>
+    <li>Search the exported file and record it.</li>
+    <li>Write the disclosure.</li></ul></div>
+  <p class="gatemsg" id="lk-s4" role="status"></p>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Not sure about a detail? Treat it as sensitive and ask your facilitator.</strong> For legal, money or health matters, ask a qualified or authorised person.</p></div>
 </section>
 
 <section class="slide" id="s5">
-  <h2>How you will be assessed</h2>
-  <p class="sub">Your assessor reads your evidence. Clear evidence earns marks. Neat design does not.</p>
-  <div class="band">
-    <h3>Four must-do items</h3>
-    <ul>
-      <li>No test detail is left in your safe copy, including the parts hidden inside the file.</li>
-      <li>Your inspection record matches the file.</li>
-      <li>You followed the host rule and used the approved route, and your prompt had only the safe copy.</li>
-      <li>Your disclosure has all four parts, and says that you are responsible.</li>
-    </ul>
-    <p>Each one must be met. A strong disclosure cannot make up for a detail left in the file.</p>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-medal"/></svg></span><h2>How you will be assessed</h2></div>
+  <p class="sub">Clear evidence earns marks. Neat design does not.</p>
+  <h3>Four must-do items</h3>
+  <div class="must">
+    <div><svg class="ic"><use href="#i-mask"/></svg><b>Clean copy</b><span>No detail left, hidden parts too.</span></div>
+    <div><svg class="ic"><use href="#i-search"/></svg><b>True record</b><span>It matches the file.</span></div>
+    <div><svg class="ic"><use href="#i-send"/></svg><b>Right route</b><span>Approved tool, safe copy only.</span></div>
+    <div><svg class="ic"><use href="#i-speak"/></svg><b>Full disclosure</b><span>Four parts. You are responsible.</span></div>
   </div>
-  <p class="sub" style="margin-top:1.25rem">Then your assessor looks at three things. There are four levels for each.</p>
-  <div class="card"><h3>1. Classifying and planning</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>Fewer than half the items have a kind and an action.</dd>
-    <dt>Emerging</dt><dd>Every item has an action, but some sensitive items are kept or several kinds are wrong.</dd>
-    <dt>Meets standard</dt><dd>Every sensitive item is removed or replaced. Items the task needs are kept.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and on a second document you explain each choice without help.</dd></dl></div>
-  <div class="card"><h3>2. Inspection record</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>No search is recorded.</dd>
-    <dt>Emerging</dt><dd>Only one detail is searched, or the result does not match the file.</dd>
-    <dt>Meets standard</dt><dd>Name, number and place are searched. The result matches the file.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and after a fix you export again and record both exports.</dd></dl></div>
-  <div class="card"><h3>3. Disclosure</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>No disclosure is written.</dd>
-    <dt>Emerging</dt><dd>One or more of the four parts is missing or only general, such as "I used AI".</dd>
-    <dt>Meets standard</dt><dd>All four parts are specific and follow the host rule.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and you also say what you checked yourself.</dd></dl></div>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Each one must be met.</strong> A strong disclosure cannot make up for a detail left in the file.</p></div>
+  <h3>Then three criteria</h3>
+  <div class="crit">
+    <div><h4>1. Classifying and planning</h4><p><span class="pill meets">Meets</span>Sensitive items removed or replaced. Needed items kept.</p><p><span class="pill secure">Secure</span>Meets, and you explain a second document alone.</p></div>
+    <div><h4>2. Inspection record</h4><p><span class="pill meets">Meets</span>Name, number and place searched. Matches the file.</p><p><span class="pill secure">Secure</span>Meets, and you record both exports after a fix.</p></div>
+    <div><h4>3. Disclosure</h4><p><span class="pill meets">Meets</span>All four parts are specific and follow the rule.</p><p><span class="pill secure">Secure</span>Meets, and you say what you checked yourself.</p></div>
+  </div>
 </section>
 
 <section class="slide" id="s6">
-  <h2>Set up</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-desk"/></svg></span><h2>Set up</h2></div>
   <div class="timer" data-min="10" data-name="Set up: 10 minutes"></div>
-  <p class="sub">Choose your lane. Only the setting changes. The skill you show is the same.</p>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> pick a lane, tick all five checks and open the three recovery tabs.</p></div>
   <div class="lane" id="laneBox" role="group" aria-label="Choose your lane">
     <button type="button" data-lane="iti" aria-pressed="true"><b>ITI trade</b><span>A workshop job card.</span></button>
     <button type="button" data-lane="he" aria-pressed="false"><b>First-year higher education</b><span>A project survey extract.</span></button>
   </div>
-  <p class="muted" id="laneNote"></p>
+  <p class="muted small" id="laneNote"></p>
   <h3>Host rule (made up)</h3>
-  <div class="card" id="ruleCard"></div>
+  <div class="card rule" id="ruleCard"></div>
   <h3>Before you start</h3>
   <label class="cb static"><input type="checkbox"><span>I have read the host rule above.</span></label>
   <label class="cb static"><input type="checkbox"><span>I will use only my institute's approved AI tool and account.</span></label>
   <label class="cb static"><input type="checkbox"><span>I will type nothing from the original test copy into any AI tool.</span></label>
   <label class="cb static"><input type="checkbox"><span>I have paper and a pen in case my device stops working.</span></label>
   <label class="cb static"><input type="checkbox"><span>I know when it is my turn on the device.</span></label>
-  <h3 style="margin-top:1.25rem">If something goes wrong</h3>
+  <h3>If something goes wrong</h3>
   <div class="tabs" role="tablist" aria-label="Recovery paths" data-tabs="rec">
-    <button class="tab" role="tab" aria-selected="true">Shared device</button>
-    <button class="tab" role="tab" aria-selected="false">Low bandwidth</button>
-    <button class="tab" role="tab" aria-selected="false">No connection</button>
+    <button type="button" class="tab" role="tab" aria-selected="true">Shared device</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Low bandwidth</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">No connection</button>
   </div>
-  <div class="card panel on" data-group="rec"><p>Take turns. Use the device for 10 minutes. Then pass it on.</p><p style="margin:0">While you wait, work on paper with the printed test copy. Write your plan and labels on paper, then type them in when it is your turn.</p></div>
-  <div class="card panel" data-group="rec"><p>Everything in this page works without a fast connection. Only the real AI tool needs the internet.</p><p style="margin:0">If the tool is slow, finish steps 1 to 3 and the disclosure first. Tell your facilitator.</p></div>
-  <div class="card panel" data-group="rec"><p>Use the printed test copy and the printed evidence sheet from your facilitator. If your facilitator saved this page on your device, it also works without internet.</p><p style="margin:0">Plan, mask and inspect on paper. For the inspection, your facilitator gives you the printed exported copy. Search it by eye and write the record by hand. Say that you worked offline.</p></div>
+  <div class="card panel on" data-group="rec"><p>Take turns, 10 minutes each. While you wait, plan and label on the printed copy, then type it in.</p></div>
+  <div class="card panel" data-group="rec"><p>This page works without a fast connection. Only the AI tool needs the internet. If it is slow, finish steps 1 to 3 and the disclosure first, and tell your facilitator.</p></div>
+  <div class="card panel" data-group="rec"><p>Use the printed test copy and evidence sheet. A saved copy of this page also works offline. Plan, mask and inspect on paper, using the printed exported copy. Say that you worked offline.</p></div>
+  <p class="gatemsg" id="lk-s6" role="status"></p>
 </section>
 
 <section class="slide" id="s7" data-gate="plan">
-  <h2>Step 1: Plan</h2>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-plan"/></svg></span><h2>Step 1: Plan</h2></div>
   <div class="timer" data-min="30" data-name="Individual attempt: 30 minutes (pages 7 and 8)"></div>
-  <p class="sub">Work alone. For each item, choose what kind of data it is and what you will do. Keep what the task needs. Remove or replace the rest.</p>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> alone, tap a kind and an action for every item. You are given the file, including its hidden parts.</p></div>
   <div class="card" id="taskCard"></div>
-  <p class="muted">The parts "inside the file" are hidden from the eye in a real document. Plan them too.</p>
   <p class="counter" id="planCount" role="status" aria-live="polite"></p>
   <div id="planBox"></div>
   <p class="gatemsg" id="gate7" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s8" data-gate="mask">
-  <h2>Step 2: Make the safe copy</h2>
-  <p class="sub">Write a plain label for each item you will replace, such as [CUSTOMER 1]. Use the same label for the same person every time. Do not keep initials or last digits.</p>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-mask"/></svg></span><h2>Step 2: Make the safe copy</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> give each replaced item a plain label. Same person, same label. No initials or last digits.</p></div>
   <div id="lblBox"></div>
   <h3>Your safe copy</h3>
   <pre class="np" id="safePrev" tabindex="0" aria-label="Safe copy preview"></pre>
@@ -188,10 +212,10 @@
 </section>
 
 <section class="slide" id="s9" data-gate="inspect">
-  <h2>Step 3: Export and inspect</h2>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-search"/></svg></span><h2>Step 3: Export and inspect</h2></div>
   <div class="timer" data-min="20" data-name="Checking: 20 minutes"></div>
-  <p class="sub">Export your safe copy. Then search it for the real details you meant to remove: names, numbers, places, codes. Look at the comment, the tracked change, the hidden row and the file properties too.</p>
-  <button type="button" class="btn primary" id="expBtn">Export my safe copy</button>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> export, search the file for real details (hidden parts too), then record it.</p></div>
+  <button type="button" class="btn light" id="expBtn"><svg class="ic"><use href="#i-file"/></svg>Export my safe copy</button>
   <p class="muted" id="expInfo" role="status" aria-live="polite"></p>
   <div id="inspBox" hidden>
     <h3>Exported file (plain text)</h3>
@@ -200,35 +224,35 @@
     <p class="counter" id="srchRes" role="status" aria-live="polite"></p>
     <pre class="np" id="expTxt" tabindex="0" aria-label="Exported file text"></pre>
     <h3>Inspection record</h3>
-    <label class="fl" for="insTerms">What did you search for? List at least three things.</label>
+    <label class="fl" for="insTerms">What did you search for? Pick at least three.</label>
     <input type="text" id="insTerms" placeholder="For example: customer name, phone number, address">
     <label class="fl" for="insFound">Did you find anything real in the file?</label>
     <select id="insFound"></select>
     <label class="fl" for="insDid">What did you do about it?</label>
     <input type="text" id="insDid" placeholder="One line">
   </div>
-  <div class="warn"><p>If you find something real, go back, fix your plan, and export again. Doing this is part of the skill. It is not a failure.</p></div>
   <p class="gatemsg" id="gate9" role="status" aria-live="polite"></p>
+  <div class="callout tip"><svg class="ic"><use href="#i-bulb"/></svg><p>Found something real? Go back, fix it and export again. That is part of the skill.</p></div>
 </section>
 
 <section class="slide" id="s10" data-gate="submit">
-  <h2>Step 4: Submit the approved way</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-send"/></svg></span><h2>Step 4: Submit the approved way</h2></div>
   <div class="timer" data-min="20" data-name="Evidence capture: 20 minutes (pages 10 to 13)"></div>
-  <p class="sub">Read the host rule again. Choose the route it allows. Then write the prompt you would send. Use only your safe copy.</p>
-  <div class="card" id="ruleCard2"></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> pick the route the rule allows. Build a prompt from your safe copy only.</p></div>
+  <div class="card rule" id="ruleCard2"></div>
   <label class="fl" for="route">Route</label>
   <select id="route"></select>
   <label class="fl" for="prompt">Your prompt</label>
   <textarea id="prompt" placeholder="Say the task. Then paste your safe copy."></textarea>
-  <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem"><button type="button" class="btn light" id="useSafe">Put my safe copy in the prompt</button></div>
-  <p class="muted">In class, you send the prompt to the real approved tool. This page only checks the route and the prompt.</p>
+  <div class="actions"><button type="button" class="btn light" id="useSafe">Put my safe copy in the prompt</button></div>
+  <p class="muted small">In class, you send it to the real approved tool. This page only checks the route and prompt.</p>
   <p class="gatemsg" id="gate10" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s11" data-gate="disclose">
-  <h2>Step 5: Disclose</h2>
-  <p class="sub">Write the disclosure that your host rule asks for. Be specific. "I used AI" is not enough.</p>
-  <div class="card" id="discRule"></div>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-speak"/></svg></span><h2>Step 5: Disclose</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> complete all four parts. "I used AI" is not enough.</p></div>
+  <div class="card rule" id="discRule"></div>
   <label class="fl" for="d1">1. Where and how AI helped</label>
   <input type="text" id="d1" placeholder="For example: it drafted the first version of a message">
   <label class="fl" for="d2">2. What I gave it</label>
@@ -238,82 +262,100 @@
   <label class="fl" for="d4">4. Who is responsible</label>
   <select id="d4"></select>
   <h3>Your disclosure</h3>
-  <pre class="np" id="discPrev" aria-label="Disclosure preview"></pre>
+  <pre class="np say" id="discPrev" aria-label="Disclosure preview"></pre>
   <p class="gatemsg" id="gate11" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s12">
-  <h2>Check your work</h2>
-  <p class="sub">This page is practice, so you can see the answers. In the real lab your assessor reads your evidence and no answers are shown.</p>
-  <button type="button" class="btn primary" id="keyBtn">Show me the answers</button>
-  <div id="keyBox" style="margin-top:1rem"></div>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-check"/></svg></span><h2>Check your work</h2></div>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Practice only.</strong> In the real lab your assessor reads your evidence and no answers are shown.</p></div>
+  <button type="button" class="btn light" id="keyBtn">Show me the answers</button>
+  <div id="keyBox"></div>
 </section>
 
 <section class="slide ev" id="sEvidence">
   <p class="printhead">Swift AI Academy · AAI-E-MC3-S03-LAB01 · Mask, Submit, Disclose · PC 5.1 to 5.5</p>
-  <h2>Your evidence</h2>
-  <p class="sub noprint">Print this page or copy it. Hand it to your assessor. Your work is not saved. If you close the page, it is lost.</p>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-file"/></svg></span><h2>Your evidence</h2></div>
+  <div class="callout warn noprint"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Your work is not saved.</strong> Print or copy this page and hand it to your assessor.</p></div>
   <div class="status noprint" id="evStatus"></div>
   <div id="evBox"></div>
-  <div class="noprint" style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
-    <button type="button" class="btn primary" id="printBtn">Print the evidence</button>
+  <div class="actions noprint">
+    <button type="button" class="btn light" id="printBtn">Print the evidence</button>
     <button type="button" class="btn light" id="copyBtn">Copy as text</button>
   </div>
   <p class="muted noprint" id="copyMsg" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s14">
-  <h2>For assessors</h2>
-  <p class="sub">Learners can skip this page. It shows how levels are decided. The final decision is the assessor's.</p>
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-person"/></svg></span><h2>For assessors</h2></div>
+  <p class="sub">Learners can skip this page. The final decision is the assessor's.</p>
   <div class="tabs" role="tablist" aria-label="Assessor notes" data-tabs="asr">
-    <button class="tab" role="tab" aria-selected="true">Gates</button>
-    <button class="tab" role="tab" aria-selected="false">Deciding</button>
-    <button class="tab" role="tab" aria-selected="false">Examples</button>
+    <button type="button" class="tab" role="tab" aria-selected="true">Gates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Deciding</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Examples</button>
   </div>
   <div class="card panel on" data-group="asr"><h3>Mandatory gates</h3><ul>
-    <li><b>Safe copy:</b> no test detail is left, including the comment, tracked change, hidden row and file properties.</li>
-    <li><b>Inspection:</b> the record lists at least three searches and matches the file.</li>
-    <li><b>Route and prompt:</b> the approved route is used, and the prompt holds only the safe copy.</li>
-    <li><b>Disclosure:</b> all four parts are present, and the learner states that they are responsible.</li></ul>
-    <p style="margin:0">Presentation is not marked. Prompts to use: "Show me where you searched." "Why did you keep this item?" "What would you do if the tool is not allowed here?"</p></div>
+    <li><b>Safe copy:</b> no test detail left, including comment, tracked change, hidden row and file properties.</li>
+    <li><b>Inspection:</b> at least three searches, matching the file.</li>
+    <li><b>Route and prompt:</b> approved route, safe copy only.</li>
+    <li><b>Disclosure:</b> all four parts, and the learner states they are responsible.</li></ul>
+    <p>Presentation is not marked. Ask: "Show me where you searched." "Why did you keep this item?" "What if the tool is not allowed here?"</p></div>
   <div class="card panel" data-group="asr"><h3>Deciding the level</h3><ul>
-    <li>Every gate must be met. A gate that is not met cannot be made up by a strong criterion. Element 5 is non-compensatory.</li>
+    <li>Every gate must be met. A strong criterion cannot make up for it. Element 5 is non-compensatory.</li>
     <li>Then the learner needs Meets standard on all three criteria.</li>
-    <li>If a learner fixes a leak and exports again, record both exports. This supports Secure transfer.</li>
-    <li>A not-yet result gets a new made-up document, not the same one.</li></ul></div>
+    <li>A leak fixed and exported again: record both exports. This supports Secure transfer.</li>
+    <li>A not-yet result gets a new made-up document.</li></ul></div>
   <div class="card panel" data-group="asr"><h3>Moderation examples (made up)</h3>
     <p><b>Borderline pass.</b> The learner replaced the name, removed the phone, address and codes, and deleted the comment, tracked change, hidden row and properties. They searched for the name, phone and address, and the file is clean. The disclosure has all four parts, but "what I changed" says only "I rewrote the message". Gates are met. Every criterion is at Meets standard, at the lower edge. Result: pass. Give feedback on being more specific.</p>
-    <p style="margin:0"><b>Clear non-pass.</b> The learner kept the comment, which holds the name and phone. They searched only for the name and wrote "No". The file still shows the name and phone, and the prompt includes the phone. Two gates are not met. A good disclosure does not change this. Result: not yet. Review the hidden parts, then try a new document.</p></div>
+    <p><b>Clear non-pass.</b> The learner kept the comment, which holds the name and phone. They searched only for the name and wrote "No". The file still shows the name and phone, and the prompt includes the phone. Two gates are not met. A good disclosure does not change this. Result: not yet. Review the hidden parts, then try a new document.</p></div>
+  <details class="card"><summary>All four levels, for each criterion</summary>
+    <h3>1. Classifying and planning</h3><ul>
+    <li><b>Not demonstrated:</b> fewer than half the items have a kind and an action.</li>
+    <li><b>Emerging:</b> every item has an action, but some sensitive items are kept or several kinds are wrong.</li>
+    <li><b>Meets standard:</b> every sensitive item is removed or replaced. Items the task needs are kept.</li>
+    <li><b>Secure transfer:</b> meets standard, and on a second document you explain each choice without help.</li></ul>
+    <h3>2. Inspection record</h3><ul>
+    <li><b>Not demonstrated:</b> no search is recorded.</li>
+    <li><b>Emerging:</b> only one detail is searched, or the result does not match the file.</li>
+    <li><b>Meets standard:</b> name, number and place are searched. The result matches the file.</li>
+    <li><b>Secure transfer:</b> meets standard, and after a fix you export again and record both exports.</li></ul>
+    <h3>3. Disclosure</h3><ul>
+    <li><b>Not demonstrated:</b> no disclosure is written.</li>
+    <li><b>Emerging:</b> one or more of the four parts is missing or only general, such as "I used AI".</li>
+    <li><b>Meets standard:</b> all four parts are specific and follow the host rule.</li>
+    <li><b>Secure transfer:</b> meets standard, and you also say what you checked yourself.</li></ul>
+  </details>
 </section>
 
 <section class="slide" id="s15" data-last="1">
-  <h2>Reflect</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-bulb"/></svg></span><h2>Reflect</h2></div>
   <div class="timer" data-min="10" data-name="Reflection: 10 minutes"></div>
-  <p class="sub">Answer in one or two lines. Your answers stay on this page.</p>
+  <p class="sub">Tap an answer, or type your own. It stays on this page.</p>
   <div class="fgrid">
-    <div><label class="fl" for="rf1">1. Which item was hardest to decide? Why?</label><textarea id="rf1"></textarea></div>
+    <div><label class="fl" for="rf1">1. Which item was hardest to decide?</label><textarea id="rf1"></textarea></div>
     <div><label class="fl" for="rf2">2. What was hidden inside the file? How did you find it?</label><textarea id="rf2"></textarea></div>
-    <div><label class="fl" for="rf3">3. What will you do before you paste anything into an AI tool next time?</label><textarea id="rf3"></textarea></div>
+    <div><label class="fl" for="rf3">3. What will you do before you paste next time?</label><textarea id="rf3"></textarea></div>
   </div>
-  <div class="card" style="background:var(--tint);border-color:#C9D2FF"><span class="label">Try this today</span><p style="margin:0">Pick one file you use for study or work. Do not open it in an AI tool. List what you would have to remove, and write the rule that decides if AI is allowed.</p></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Try this today:</strong> pick one study or work file. Do not open it in an AI tool. List what to remove, and write the rule that decides if AI is allowed.</p></div>
   <h3>Five things to remember</h3>
   <ol class="recap">
     <li>Check the host rule first.</li>
     <li>Keep only what the task needs. Replace or remove the rest.</li>
-    <li>Hidden parts count: comments, tracked changes, hidden rows and file properties.</li>
+    <li>Hidden parts count: comments, tracked changes, hidden rows, file properties.</li>
     <li>Inspect the exported file itself.</li>
-    <li>Disclose in the form the rule asks. Masking does not authorise a banned use.</li>
+    <li>Disclose as the rule asks. Masking does not authorise a banned use.</li>
   </ol>
-  <p class="srcnote">All documents, names and numbers in this lab are made-up test data. No real learner, customer, employer or institution is described. The masking and inspection steps follow public redaction guidance from the US National Security Agency, for example "Hidden Data and Metadata in Adobe PDF Files" (2008). A person must check this source before release. The performance levels and the pass rule on this page are a proposal for assessor review.<br>
+  <details class="srcnote"><summary>Sources and codes</summary>
+  <p>All documents, names and numbers in this lab are made-up test data. No real learner, customer, employer or institution is described. The masking and inspection steps follow public redaction guidance from the US National Security Agency, for example "Hidden Data and Metadata in Adobe PDF Files" (2008). A person must check this source before release. The performance levels and the pass rule on this page are a proposal for assessor review.<br>
   Schema code: AAI-E-MC3-S03-LAB01. Section 3.3 Privacy, Disclosure and Ethics.<br>
-  Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language: English.</p>
+  Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language: English.</p></details>
 </section>
 
 </main>
 <nav class="nav" aria-label="Page navigation">
-  <button class="btn" id="back">Back</button>
+  <button type="button" class="btn glass" id="back">Back</button>
   <span class="pos" id="pos" aria-live="polite"></span>
-  <button class="btn primary" id="next">Next</button>
+  <button type="button" class="btn primary" id="next">Next</button>
 </nav>
 <script src="script.js"></script>
 </body>

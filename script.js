@@ -126,7 +126,7 @@
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     back.disabled=i===0;next.textContent=i===total-1?'Start over':'Next';
     pos.textContent=(i+1)+' / '+total;fill.style.width=((i+1)/total*100)+'%';
-    onEnter(slides[i].id);window.scrollTo(0,0);
+    onEnter(slides[i].id);window.scrollTo(0,0);after();
     if(push!==false){try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
   }
   back.addEventListener('click',function(){show(i-1)});
@@ -290,6 +290,230 @@
   $('copyBtn').addEventListener('click',function(){var txt=evText(),msg=$('copyMsg');function done(){msg.textContent='Copied. Paste it into a document or message.'}
     function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){msg.textContent='Copy did not work. Use Print instead.'}document.body.removeChild(ta)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else{fb()}});
+
+
+  /* ================= interface layer: chips, locking, sound. The checking logic above is unchanged. ================= */
+  var KEY='saa-lab-sound',actx=null,started=false,muted=false;
+  try{muted=localStorage.getItem(KEY)==='off'}catch(e){}
+  /* each note: [frequency, start, length, wave, end frequency] */
+  var SND={
+    tap:[[520,0,.05,'triangle']],
+    next:[[440,0,.07,'sine'],[660,.06,.09,'sine']],
+    back:[[520,0,.07,'sine'],[350,.06,.09,'sine']],
+    correct:[[660,0,.09,'triangle'],[990,.08,.14,'triangle']],
+    wrong:[[220,0,.14,'sawtooth',180],[165,.13,.2,'sawtooth',130]],
+    flip:[[300,0,.14,'sine',900]],
+    reveal:[[500,0,.1,'sine'],[750,.08,.1,'sine'],[1000,.16,.18,'sine']],
+    lock:[[180,0,.06,'square'],[120,.07,.09,'square']],
+    copy:[[900,0,.04,'square'],[1200,.06,.05,'square']],
+    stamp:[[140,0,.12,'square',60]],
+    win:[[523,0,.14,'triangle'],[659,.12,.14,'triangle'],[784,.24,.14,'triangle'],[1047,.36,.4,'triangle']]
+  };
+  function play(name,delay){
+    if(muted||!started)return;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!actx)actx=new AC();
+    if(actx.state==='suspended')actx.resume();
+    var t0=actx.currentTime+(delay||0);
+    SND[name].forEach(function(n){
+      var o=actx.createOscillator(),g=actx.createGain(),s=t0+n[1];
+      o.type=n[3];o.frequency.setValueAtTime(n[0],s);
+      if(n[4])o.frequency.exponentialRampToValueAtTime(n[4],s+n[2]);
+      g.gain.setValueAtTime(n[3]==='square'||n[3]==='sawtooth'?.04:.1,s);
+      g.gain.exponentialRampToValueAtTime(.001,s+n[2]);
+      o.connect(g);g.connect(actx.destination);o.start(s);o.stop(s+n[2]+.02);
+    });
+  }
+  function paintSound(){
+    var b=$('soundBtn');
+    b.setAttribute('aria-pressed',muted?'false':'true');
+    b.setAttribute('aria-label',muted?'Sound effects off. Tap to turn on':'Sound effects on. Tap to mute');
+    b.querySelector('use').setAttribute('href',muted?'#i-mute':'#i-sound');
+  }
+  $('soundBtn').addEventListener('click',function(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}paintSound();play('tap')});
+  paintSound();
+
+  /* shuffle once, so the right choice is not always in the same place */
+  function shuffled(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+  var orders={};
+  function chip(text){var b=el('button','chip',text);b.type='button';return b}
+
+  /* tap chips for every dropdown; the hidden dropdown still drives the logic */
+  function chipify(sel,mixIt){
+    var box=sel.nextElementSibling;
+    if(!box||!box.classList.contains('chips')){
+      box=el('div','chips');box.setAttribute('role','group');
+      var lab=document.querySelector('label[for="'+sel.id+'"]');box.setAttribute('aria-label',lab?lab.textContent:'Choices');
+      sel.classList.add('sr');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+      sel.parentNode.insertBefore(box,sel.nextSibling);
+    }
+    var vals=[].slice.call(sel.options).map(function(o){return o.value}).filter(Boolean);
+    if(mixIt){if(!orders[sel.id])orders[sel.id]=shuffled(vals);vals=orders[sel.id]}
+    box.textContent='';
+    vals.forEach(function(v){
+      var b=chip(v);b.setAttribute('aria-pressed',String(sel.value===v));
+      b.addEventListener('click',function(){
+        sel.value=v;sel.dispatchEvent(new Event('change'));
+        [].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* tap chips for text boxes; typing stays available */
+  var typing={};
+  function quick(input,list,opts){
+    opts=opts||{};
+    var old=$('q_'+input.id);if(old)old.remove();
+    var box=el('div','chips');box.id='q_'+input.id;box.setAttribute('role','group');box.setAttribute('aria-label','Choices');
+    function parts(){return input.value?input.value.split(', '):[]}
+    function paint(){[].forEach.call(box.querySelectorAll('[data-v]'),function(x){var v=x.getAttribute('data-v');x.setAttribute('aria-pressed',String(opts.multi?parts().indexOf(v)>-1:input.value===v))})}
+    function set(v){input.value=v;input.dispatchEvent(new Event('input'));paint()}
+    list.forEach(function(v){
+      var b=chip(v);b.setAttribute('data-v',v);
+      b.addEventListener('click',function(){
+        if(opts.multi){var p=parts(),k=p.indexOf(v);if(k>-1)p.splice(k,1);else p.push(v);set(p.join(', '))}else set(v);
+      });
+      box.appendChild(b);
+    });
+    var own=chip('Type my own');own.className='chip own';
+    var custom=input.value&&!input.value.split(', ').every(function(v){return list.indexOf(v)>-1});
+    var open=typing[input.id]||custom;
+    input.hidden=!open;own.setAttribute('aria-expanded',String(!!open));
+    own.addEventListener('click',function(){typing[input.id]=input.hidden;input.hidden=!input.hidden;own.setAttribute('aria-expanded',String(!input.hidden));if(!input.hidden)input.focus()});
+    input.addEventListener('input',paint);
+    box.appendChild(own);input.parentNode.insertBefore(box,input);paint();
+  }
+  function quickFixed(id,list,opts){if(!orders[id])orders[id]=shuffled(list);quick($(id),orders[id],opts)}
+
+  var LABELS={iti:['[CUSTOMER 1]','[TECHNICIAN 1]','[VEHICLE 1]','[STAFF 1]'],he:['[R1]','[TEACHER 1]','[STUDENT 1]','[STAFF 1]']};
+  var SEARCHED=['Names','Phone numbers','Addresses and places','ID numbers and codes','Money and health words','Comments, tracked changes and hidden rows','File properties'];
+  var DID=['Nothing real was found, so no change was needed','I fixed my plan and exported again','I deleted the detail in the exported text only'];
+  var DISC={
+    iti:{d1:['drafting the customer pickup message','helping with my work','checking the customer records'],d2:['only my safe copy, with labels','the job card','some information'],d3:['I checked the facts and rewrote the wording','nothing, I used it as it was','a few things']},
+    he:{d1:['grouping the survey comment into themes','helping with my work','collecting the survey answers'],d2:['only my safe copy, with labels','the survey file','some information'],d3:['I checked the themes against the comment and reworded them','nothing, I used it as it was','a few things']}
+  };
+  var REFLECT={
+    rf1:['A name the task needed','A comment that named someone','Internal business or institution material','A code or number'],
+    rf2:['A comment. I searched the file','A tracked change. I searched old text','A hidden row or column. I looked inside the file','File properties. I checked them'],
+    rf3:['Check the rule first','Mask, export and inspect','Ask before I paste','Share only what the task needs']
+  };
+
+  /* one tap must not count as "at least three things" */
+  var baseInspect=gates.inspect;
+  gates.inspect=function(){
+    var msg=baseInspect();if(msg)return msg;
+    var p=S.ins.terms.split(', ');
+    return p.length<3&&p.every(function(v){return SEARCHED.indexOf(v)>-1})?'List at least three things you searched for.':'';
+  };
+
+  /* step 1 shows one item at a time, with a numbered rail */
+  var cur=0,rail=el('div','rail'),stepRow=el('div','actions');
+  rail.setAttribute('role','group');rail.setAttribute('aria-label','Items in the file');
+  var prevIt=el('button','btn light sm','Previous item'),nextIt=el('button','btn light sm','Next item');prevIt.type=nextIt.type='button';
+  stepRow.appendChild(prevIt);stepRow.appendChild(nextIt);
+  $('planBox').parentNode.insertBefore(rail,$('planBox'));
+  $('planBox').parentNode.insertBefore(stepRow,$('gate7'));
+  function itemDone(k){var w=W(items()[k].id);return !!(w.kind&&w.act)}
+  function paintDeck(){
+    var cards=$('planBox').children;
+    [].forEach.call(cards,function(c,k){c.hidden=k!==cur});
+    [].forEach.call(rail.children,function(b,k){b.className=(itemDone(k)?'done':'')+(items()[k].x?' hid':'');b.setAttribute('aria-current',String(k===cur))});
+    prevIt.disabled=cur===0;nextIt.disabled=cur===cards.length-1;
+  }
+  function buildDeck(){
+    rail.textContent='';cur=Math.min(cur,items().length-1);
+    items().forEach(function(x,k){
+      var b=el('button','',String(k+1));b.type='button';b.setAttribute('aria-label','Item '+(k+1)+', '+x.lbl+(x.x?', inside the file':''));
+      b.addEventListener('click',function(){cur=k;paintDeck();play('tap')});rail.appendChild(b);
+    });
+    [].forEach.call($('planBox').querySelectorAll('select'),function(s){chipify(s,false)});
+    [].forEach.call($('planBox').children,function(c,k){
+      c.addEventListener('click',function(e){
+        if(!e.target.classList.contains('chip'))return;
+        var w=W(items()[k].id);
+        if(w.kind&&w.act&&!c.getAttribute('data-moved')){
+          c.setAttribute('data-moved','1');play('stamp',.05);
+          setTimeout(function(){
+            if(cur!==k)return;
+            for(var j=1;j<items().length;j++){var m=(k+j)%items().length;if(!itemDone(m)){cur=m;paintDeck();return}}
+          },450);
+        }
+        paintDeck();
+      });
+    });
+    paintDeck();
+  }
+  prevIt.addEventListener('click',function(){cur--;paintDeck();play('back')});
+  nextIt.addEventListener('click',function(){cur++;paintDeck();play('next')});
+
+  /* dressing a page after the original code has drawn it */
+  var won=false;
+  function after(){
+    var id=slides[i].id;
+    document.body.classList.toggle('intro',id==='s1');
+    if(id==='s7')buildDeck();
+    if(id==='s8')[].forEach.call($('lblBox').querySelectorAll('input'),function(inp){quick(inp,LABELS[S.lane])});
+    if(id==='s9'){chipify($('insFound'),false);quickFixed('insTerms',SEARCHED,{multi:true});quickFixed('insDid',DID)}
+    if(id==='s10')chipify($('route'),true);
+    if(id==='s11'){
+      chipify($('d4'),true);
+      ['d1','d2','d3'].forEach(function(d){var k=S.lane+d;if(!orders[k])orders[k]=shuffled(DISC[S.lane][d]);quick($(d),orders[k])});
+    }
+    if(id==='s15')['rf1','rf2','rf3'].forEach(function(r){quick($(r),REFLECT[r])});
+    if(id==='sEvidence'&&!won&&evStatus().every(function(p){return p[1]})){won=true;play('win',.2)}
+    refresh();
+  }
+
+  /* locking: Next stays greyed out, and the page's own message says why */
+  var flips=[].slice.call(document.querySelectorAll('.flip')),flipped=[];
+  function unseen(sl){return [].filter.call(sl.querySelectorAll('.tab'),function(t){return !t.classList.contains('seen')}).length}
+  var LOCKS={
+    s2:function(){var n=0;for(var k=0;k<flips.length;k++)if(flipped[k])n++;return n<flips.length?'Flip all the cards ('+n+' of '+flips.length+').':''},
+    s4:function(){var n=unseen($('s4'));return n?'Open all the tabs. '+n+' to go.':''},
+    s6:function(){
+      var b=$('s6').querySelectorAll('input[type=checkbox]'),n=[].filter.call(b,function(c){return c.checked}).length,t=unseen($('s6'));
+      if(n<b.length)return 'Tick all the checks ('+n+' of '+b.length+').';
+      return t?'Open all the recovery tabs. '+t+' to go.':''}
+  };
+  var lastMsg='';
+  function refresh(){
+    var sl=slides[i],g=sl.getAttribute('data-gate'),msg='',box=null;
+    [].forEach.call(sl.querySelectorAll('.tab[aria-selected="true"]'),function(t){t.classList.add('seen')});
+    if(g){msg=gates[g]();box=$(gateEl[g])}
+    else if(LOCKS[sl.id]){msg=LOCKS[sl.id]();box=$('lk-'+sl.id)}
+    if(box&&box.textContent!==msg)box.textContent=msg;
+    var lock=!!msg&&i!==total-1;
+    next.disabled=lock;
+    pos.textContent=(i+1)+' / '+total+(lock?' · Finish the task to continue':'');
+    /* step tracker: a step shows done only once you have moved past it */
+    ['plan','mask','inspect','submit','disclose'].forEach(function(name,k){
+      var li=$('track').children[k],at=6+k;
+      li.className=i===at?'cur':(i>at&&!gates[name]()?'done':'');
+      li.setAttribute('aria-current',i===at?'step':'false');
+    });
+    if(msg!==lastMsg&&sl.id===lastSlide){
+      if(!msg)play('correct',.1);
+      else if(/not the route|still contains|real is still|nothing real was found|still contains the real/.test(msg))play('wrong',.1);
+    }
+    lastMsg=msg;lastSlide=sl.id;
+  }
+  var lastSlide='';
+  $('startBtn').addEventListener('click',function(){show(1);play('next')});
+  flips.forEach(function(f,k){f.addEventListener('click',function(){f.setAttribute('aria-pressed',String(f.getAttribute('aria-pressed')!=='true'));flipped[k]=true;play('flip')})});
+  document.addEventListener('click',function(){started=true},true);
+  document.addEventListener('keydown',function(e){started=true;if(e.key==='ArrowRight'&&next.disabled&&!/input|select|textarea|pre/i.test(e.target.tagName))play('lock')});
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('button,input[type=checkbox]'):null;if(!t)return;
+    if(t===next)play('next');
+    else if(t===back)play('back');
+    else if(t.id==='copyBtn')play('copy');
+    else if(t.id==='keyBtn')play('reveal');
+    else if(t.id==='expBtn'||t.type==='checkbox')play('stamp');
+    else if(t.classList.contains('chip')||t.classList.contains('tab')||t.parentNode.id==='laneBox'||t.id==='useSafe')play('tap');
+  });
+  /* these run after the original handlers, so the lock always reflects the latest answer */
+  ['click','input','change','focusin'].forEach(function(n){document.addEventListener(n,function(){if(lastSlide)refresh()})});
 
   window.__L3={D:D,S:function(){return S}};
   var h=parseInt((location.hash||'').replace('#',''),10);
